@@ -7,4 +7,7 @@ Scouting reports are published on [Substack](https://substack.com/@matildasmonit
 ## Stack
 
 - Static site on GitHub Pages, custom domain via CNAME
-- Player database served as a Looker Studio embed from a Google Sheet master record
+- Player table is static HTML on the homepage, built by `build-players.py` from the published CSV of the sheet's `public_view` tab
+- `players.json` holds the same public rows as data, for the player pages
+- `python3 build-players.py` runs the privacy and data checks, rebuilds the table, shows the diff, and commits and pushes on y
+- `python3 add-report.py` adds a row to the scouting reports index
