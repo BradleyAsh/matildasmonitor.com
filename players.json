@@ -177,6 +177,31 @@
    }
   },
   {
+   "id": "mm-elise-kellondknight-1990",
+   "name": "Elise Kellond-Knight",
+   "position": "MID",
+   "position_group": "MID",
+   "positions_listed": "MID",
+   "club": "Avondale Football Club",
+   "competition": "NPL Victoria",
+   "country": "Australia",
+   "yob": 1990,
+   "status": "Active",
+   "senior_caps": 115,
+   "last_seen_season": "",
+   "last_seen_date": "",
+   "source_url": "https://www.sofascore.com/football/player/elise-kellond-knight/154925",
+   "report_url": "",
+   "stats": {
+    "season": "26",
+    "competition": "NPL Victoria",
+    "apps": 23,
+    "goals": 6,
+    "assists": 5,
+    "clean_sheets": null
+   }
+  },
+  {
    "id": "mm-hayley-raso-1994",
    "name": "Hayley Raso",
    "position": "FWD",
@@ -298,31 +323,6 @@
     "apps": 18,
     "goals": 6,
     "assists": 3,
-    "clean_sheets": null
-   }
-  },
-  {
-   "id": "mm-elise-kellondknight-1990",
-   "name": "Elise Kellond-Knight",
-   "position": "MID",
-   "position_group": "MID",
-   "positions_listed": "MID",
-   "club": "Avondale Football Club",
-   "competition": "NPL Victoria",
-   "country": "Australia",
-   "yob": 1990,
-   "status": "Active",
-   "senior_caps": 77,
-   "last_seen_season": "",
-   "last_seen_date": "",
-   "source_url": "https://www.sofascore.com/football/player/elise-kellond-knight/154925",
-   "report_url": "",
-   "stats": {
-    "season": "26",
-    "competition": "NPL Victoria",
-    "apps": 23,
-    "goals": 6,
-    "assists": 5,
     "clean_sheets": null
    }
   },
