@@ -258,9 +258,25 @@
       border-radius: 999px;
       padding: 9px 16px 8px;
       cursor: pointer;
-      margin-bottom: 2px;
     }
-    .tally { margin: 14px 0 8px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .tallyrow { display: flex; align-items: center; gap: 14px; min-height: 34px; margin: 12px 0 8px; }
+    .tally { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    /* Desktop: every filter on one line; the dropdowns share the width */
+    @media (min-width: 1101px) {
+      .filters { flex-wrap: nowrap; }
+      .filters label { flex: 1 1 0; min-width: 0; white-space: nowrap; }
+      .filters label:nth-child(2) { flex-grow: 1.6; }
+      .filters select { width: 100%; max-width: none; min-width: 0; }
+      .filters .age { flex: 0 0 180px; }
+      .filters .age .range { width: 180px; }
+      .filters .tick { flex: 0 0 auto; white-space: nowrap; }
+    }
+    @media (min-width: 1101px) and (max-width: 1279px) {
+      .filters { gap: 10px; }
+      .filters select { font-size: 13px; padding: 7px 6px; }
+      .filters .age { flex-basis: 150px; }
+      .filters .age .range { width: 150px; }
+    }
 
     /* Player table */
     .players { overflow: clip; }
@@ -473,22 +489,23 @@
           <label>Competition
             <select id="f-comp"><option value="">All competitions</option><!-- competitions:start --><option value="2. Frauen-Bundesliga">2. Frauen-Bundesliga</option><option value="A-League">A-League</option><option value="A-Liga">A-Liga</option><option value="Campeonato Nacional Feminino">Campeonato Nacional Feminino</option><option value="Capital NPL">Capital NPL</option><option value="Damallsvenskan">Damallsvenskan</option><option value="Elitettan">Elitettan</option><option value="Football Queensland Premier Leagues">Football Queensland Premier Leagues</option><option value="Frauen Bundesliga">Frauen Bundesliga</option><option value="NPL New South Wales">NPL New South Wales</option><option value="NPL Queensland">NPL Queensland</option><option value="NPL South Australia">NPL South Australia</option><option value="NPL Victoria">NPL Victoria</option><option value="NPL Western Australia">NPL Western Australia</option><option value="National Collegiate Athletic Association">National Collegiate Athletic Association</option><option value="National Womens Soccer League">National Womens Soccer League</option><option value="Northern Regional Football League Womens Premiership">Northern Regional Football League Womens Premiership</option><option value="Northern Super League">Northern Super League</option><option value="Première Ligue">Première Ligue</option><option value="Scottish Womens Premier League">Scottish Womens Premier League</option><option value="Serie A Womens">Serie A Womens</option><option value="Toppserien">Toppserien</option><option value="Turkish Women&#x27;s Football Super League">Turkish Women&#x27;s Football Super League</option><option value="WE League">WE League</option><option value="Womens Super League">Womens Super League</option><option value="Womens Super League 2">Womens Super League 2</option><!-- competitions:end --></select>
           </label>
-          <label>Country of club
+          <label>Club country
             <select id="f-country"><option value="">All countries</option><!-- countries:start --><option value="Australia">Australia</option><option value="Canada">Canada</option><option value="Denmark">Denmark</option><option value="England">England</option><option value="France">France</option><option value="Germany">Germany</option><option value="Italy">Italy</option><option value="Japan">Japan</option><option value="New Zealand">New Zealand</option><option value="Norway">Norway</option><option value="Portugal">Portugal</option><option value="Scotland">Scotland</option><option value="Sweden">Sweden</option><option value="Turkey">Turkey</option><option value="United States">United States</option><!-- countries:end --></select>
           </label>
           <label>Senior caps
             <select id="f-caps">
-              <option value="">Capped and uncapped</option>
+              <option value="">All players</option>
               <option value="capped">Capped</option>
               <option value="uncapped">Uncapped</option>
             </select>
           </label>
           <label>Status
             <select id="f-status">
-              <option value="">All statuses</option>
+              <option value="">Not archived</option>
               <option value="Active">Active</option>
               <option value="Unknown">Unknown</option>
               <option value="Archived">Archived</option>
+              <option value="all">All statuses</option>
             </select>
           </label>
           <div class="age" role="group" aria-labelledby="age-l">
@@ -498,12 +515,14 @@
               <input type="range" id="f-agemax" step="1" aria-label="Oldest age">
             </div>
           </div>
-          <label class="tick"><input type="checkbox" id="f-report"> Has a scouting report</label>
-          <button type="button" class="reset" id="reset" hidden>Clear filters</button>
+          <label class="tick"><input type="checkbox" id="f-report"> Has report</label>
         </div>
       </form>
 
-      <p class="tally" id="tally" aria-live="polite"><!-- count -->494<!-- /count --> players</p>
+      <div class="tallyrow">
+        <p class="tally" id="tally" aria-live="polite"><!-- count -->494<!-- /count --> players</p>
+        <button type="button" class="reset" id="reset" hidden>Clear filters</button>
+      </div>
 
       <div class="panel players">
         <table id="table">
@@ -1133,7 +1152,7 @@
           && (!el.comp.value || d.comp === el.comp.value)
           && (!el.country.value || d.country === el.country.value)
           && (!el.caps.value || (el.caps.value === 'capped') === (d.caps > 0))
-          && (!el.status.value || d.status === el.status.value)
+          && (el.status.value === 'all' || (el.status.value ? d.status === el.status.value : d.status !== 'Archived'))
           && d.age >= lo && d.age <= hi
           && (!el.report.checked || d.report);
         d.tr.hidden = !ok;
@@ -1141,7 +1160,10 @@
       });
       none.hidden = shown > 0;
       reset.hidden = !active;
-      tally.textContent = shown === total ? total + ' players' : 'Showing ' + shown + ' of ' + total + ' players';
+      /* Archived players are hidden until asked for; say so, so the count is not a puzzle. */
+      tally.textContent = active || shown === total
+        ? (shown === total ? total + ' players' : 'Showing ' + shown + ' of ' + total + ' players')
+        : shown + ' players (' + (total - shown) + ' archived hidden)';
       save();
     }
 
@@ -1154,7 +1176,9 @@
       if (+ageMin.value > youngest) p.set('agemin', ageMin.value);
       if (+ageMax.value < oldest) p.set('agemax', ageMax.value);
       var s = p.toString();
-      try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (e) {}
+      var next = location.pathname + (s ? '?' + s : '') + location.hash;
+      if (next === location.pathname + location.search + location.hash) return;
+      try { history.replaceState(null, '', next); } catch (e) {}
     }
 
     function load() {
@@ -1207,7 +1231,7 @@
 
     load();
     paintAge();
-    if (location.search) apply();
+    apply();
   })();
   </script>
 
