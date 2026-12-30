@@ -371,6 +371,15 @@ def main():
                           ensure_ascii=False, indent=1) + "\n"
     changed = new_page != page or not os.path.exists(DATA) \
         or new_data != open(DATA, encoding="utf-8").read()
+    # A hand edit to the page or this script (a new filter, a copy change) also
+    # needs publishing, even when the player data is the same.
+    tracked = ["index.html", "players.json", "sitemap.xml", "build-players.py"]
+    pending = subprocess.run(["git", "status", "--porcelain", "--"] + tracked,
+                             cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    if pending and not changed:
+        print("\nPlayer data is unchanged, but the page or script has edits "
+              "that are not published yet.")
+        changed = True
 
     print(f"\nPlayers on the page: {count} (public_view rows: {len(records)}).")
     if old:
@@ -408,8 +417,7 @@ def main():
     msg = f"Player table: {count} players"
     if added or removed:
         msg += f" (+{len(added)}, -{len(removed)})"
-    subprocess.run(["git", "add", "index.html", "players.json", "sitemap.xml"],
-                   cwd=ROOT, check=True)
+    subprocess.run(["git", "add"] + tracked, cwd=ROOT, check=True)
     subprocess.run(["git", "commit", "-q", "-m", msg], cwd=ROOT, check=True)
     subprocess.run(["git", "push"], cwd=ROOT, check=True)
     print("\nPushed. Live in a minute or two at https://www.matildasmonitor.com/")

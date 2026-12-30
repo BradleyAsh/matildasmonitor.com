@@ -483,6 +483,14 @@
               <option value="uncapped">Uncapped</option>
             </select>
           </label>
+          <label>Status
+            <select id="f-status">
+              <option value="">All statuses</option>
+              <option value="Active">Active</option>
+              <option value="Unknown">Unknown</option>
+              <option value="Archived">Archived</option>
+            </select>
+          </label>
           <div class="age" role="group" aria-labelledby="age-l">
             <span><span id="age-l">Age this year</span> <output id="age-out"></output></span>
             <div class="range" id="age-range">
@@ -1070,7 +1078,7 @@
     var tally = document.getElementById('tally');
     var reset = document.getElementById('reset');
     var heads = Array.prototype.slice.call(document.querySelectorAll('#table thead th[data-t]'));
-    var ids = { q: 'q', pos: 'f-pos', comp: 'f-comp', country: 'f-country', caps: 'f-caps', report: 'f-report' };
+    var ids = { q: 'q', pos: 'f-pos', comp: 'f-comp', country: 'f-country', caps: 'f-caps', status: 'f-status', report: 'f-report' };
     var ageMin = document.getElementById('f-agemin');
     var ageMax = document.getElementById('f-agemax');
     var ageOut = document.getElementById('age-out');
@@ -1088,6 +1096,7 @@
         tr: tr,
         find: plain(c[0].textContent + ' ' + c[2].textContent),
         pos: tr.getAttribute('data-g'),
+        status: tr.getAttribute('data-s'),
         comp: c[3].textContent,
         country: c[4].textContent,
         age: year - c[5].textContent,
@@ -1124,6 +1133,7 @@
           && (!el.comp.value || d.comp === el.comp.value)
           && (!el.country.value || d.country === el.country.value)
           && (!el.caps.value || (el.caps.value === 'capped') === (d.caps > 0))
+          && (!el.status.value || d.status === el.status.value)
           && d.age >= lo && d.age <= hi
           && (!el.report.checked || d.report);
         d.tr.hidden = !ok;
