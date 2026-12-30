@@ -1,5 +1,5 @@
 {
- "count": 493,
+ "count": 494,
  "players": [
   {
    "id": "mm-emily-van-egmond-1993",
@@ -123,6 +123,31 @@
     "apps": 19,
     "goals": 4,
     "assists": 4,
+    "clean_sheets": null
+   }
+  },
+  {
+   "id": "mm-tameka-yallop-1991",
+   "name": "Tameka Yallop",
+   "position": "MID",
+   "position_group": "MID",
+   "positions_listed": "MID",
+   "club": "Wellington Phoenix Football Club",
+   "competition": "A-League",
+   "country": "Australia",
+   "yob": 1991,
+   "status": "Active",
+   "senior_caps": 134,
+   "last_seen_season": "26/27",
+   "last_seen_date": "2027-11-06",
+   "source_url": "https://wellingtonphoenix.com/player/tameka-yallop/",
+   "report_url": "",
+   "stats": {
+    "season": "25/26",
+    "competition": "A-League",
+    "apps": 8,
+    "goals": 2,
+    "assists": 0,
     "clean_sheets": null
    }
   },
@@ -273,6 +298,31 @@
     "apps": 18,
     "goals": 6,
     "assists": 3,
+    "clean_sheets": null
+   }
+  },
+  {
+   "id": "mm-elise-kellondknight-1990",
+   "name": "Elise Kellond-Knight",
+   "position": "MID",
+   "position_group": "MID",
+   "positions_listed": "MID",
+   "club": "Avondale Football Club",
+   "competition": "NPL Victoria",
+   "country": "Australia",
+   "yob": 1990,
+   "status": "Active",
+   "senior_caps": 77,
+   "last_seen_season": "",
+   "last_seen_date": "",
+   "source_url": "https://www.sofascore.com/football/player/elise-kellond-knight/154925",
+   "report_url": "",
+   "stats": {
+    "season": "26",
+    "competition": "NPL Victoria",
+    "apps": 23,
+    "goals": 6,
+    "assists": 5,
     "clean_sheets": null
    }
   },
@@ -1098,6 +1148,31 @@
     "apps": 14,
     "goals": 0,
     "assists": 3,
+    "clean_sheets": null
+   }
+  },
+  {
+   "id": "mm-beattie-goad-1997",
+   "name": "Beattie Goad",
+   "position": "DEF",
+   "position_group": "DEF",
+   "positions_listed": "DEF",
+   "club": "Avondale Football Club",
+   "competition": "NPL Victoria",
+   "country": "Australia",
+   "yob": 1997,
+   "status": "Active",
+   "senior_caps": 3,
+   "last_seen_season": "",
+   "last_seen_date": "",
+   "source_url": "https://www.fotmob.com/en-GB/players/1311879/beatrice-goad",
+   "report_url": "",
+   "stats": {
+    "season": "26",
+    "competition": "NPL Victoria",
+    "apps": 22,
+    "goals": 5,
+    "assists": 5,
     "clean_sheets": null
    }
   },
@@ -3218,31 +3293,6 @@
    "stats": null
   },
   {
-   "id": "mm-beattie-goad-1997",
-   "name": "Beattie Goad",
-   "position": "DEF",
-   "position_group": "DEF",
-   "positions_listed": "DEF",
-   "club": "Avondale Football Club",
-   "competition": "NPL Victoria",
-   "country": "Australia",
-   "yob": 1997,
-   "status": "Active",
-   "senior_caps": 0,
-   "last_seen_season": "",
-   "last_seen_date": "",
-   "source_url": "https://www.fotmob.com/en-GB/players/1311879/beatrice-goad",
-   "report_url": "",
-   "stats": {
-    "season": "26",
-    "competition": "NPL Victoria",
-    "apps": 22,
-    "goals": 5,
-    "assists": 5,
-    "clean_sheets": null
-   }
-  },
-  {
    "id": "mm-bethany-gordon-1998",
    "name": "Bethany Gordon",
    "position": "MID",
@@ -4587,31 +4637,6 @@
     "apps": 9,
     "goals": 0,
     "assists": 0,
-    "clean_sheets": null
-   }
-  },
-  {
-   "id": "mm-elise-kellondknight-1990",
-   "name": "Elise Kellond-Knight",
-   "position": "MID",
-   "position_group": "MID",
-   "positions_listed": "MID",
-   "club": "Avondale Football Club",
-   "competition": "NPL Victoria",
-   "country": "Australia",
-   "yob": 1990,
-   "status": "Active",
-   "senior_caps": 0,
-   "last_seen_season": "",
-   "last_seen_date": "",
-   "source_url": "https://www.sofascore.com/football/player/elise-kellond-knight/154925",
-   "report_url": "",
-   "stats": {
-    "season": "26",
-    "competition": "NPL Victoria",
-    "apps": 23,
-    "goals": 6,
-    "assists": 5,
     "clean_sheets": null
    }
   },
@@ -6647,7 +6672,7 @@
    "yob": 2010,
    "status": "Active",
    "senior_caps": 0,
-   "last_seen_season": "26.27",
+   "last_seen_season": "26/27",
    "last_seen_date": "2026-10-31",
    "source_url": "https://www.fotmob.com/en-GB/players/2352884/jada-taylor",
    "report_url": "",
@@ -6929,7 +6954,7 @@
    "last_seen_season": "25/26",
    "last_seen_date": "2026-08-01",
    "source_url": "https://www.sofascore.com/football/player/jonti-fisher/1646991",
-   "report_url": "",
+   "report_url": "https://matildasmonitor.substack.com/p/scout-report-jonti-fisher-a-creator",
    "stats": {
     "season": "26",
     "competition": "NPL Queensland",
@@ -7876,7 +7901,7 @@
    "last_seen_season": "26/27",
    "last_seen_date": "2026-11-07",
    "source_url": "https://melbournevictory.com.au/player/leyla-hussein/",
-   "report_url": "",
+   "report_url": "https://matildasmonitor.substack.com/p/scouting-report-r4-leyla-hussein",
    "stats": {
     "season": "26",
     "competition": "NPL Victoria",
