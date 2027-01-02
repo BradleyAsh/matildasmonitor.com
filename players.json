@@ -1,5 +1,5 @@
 {
- "count": 494,
+ "count": 495,
  "players": [
   {
    "id": "mm-emily-van-egmond-1993",
@@ -8064,7 +8064,7 @@
    "competition": "",
    "country": "Australia",
    "yob": 1999,
-   "status": "Unknown",
+   "status": "Archived",
    "senior_caps": 0,
    "last_seen_season": "24/25",
    "last_seen_date": "2025-04-18",
@@ -8148,6 +8148,24 @@
    }
   },
   {
+   "id": "mm-mackenzie-prestonpoole-2010",
+   "name": "Mackenzie Preston-Poole",
+   "position": "FWD",
+   "position_group": "FWD",
+   "positions_listed": "FWD",
+   "club": "Newcastle Jets Football Club",
+   "competition": "A-League",
+   "country": "Australia",
+   "yob": 2010,
+   "status": "Active",
+   "senior_caps": 0,
+   "last_seen_season": "25/26",
+   "last_seen_date": "2026-12-11",
+   "source_url": "https://newcastlejetsfc.com.au/player/mackenzie-preston-poole/",
+   "report_url": "",
+   "stats": null
+  },
+  {
    "id": "mm-maddy-primrose-2010",
    "name": "Maddy Primrose",
    "position": "CM",
@@ -8185,7 +8203,7 @@
    "status": "Active",
    "senior_caps": 0,
    "last_seen_season": "25/26",
-   "last_seen_date": "2026-04-04",
+   "last_seen_date": "2026-11-21",
    "source_url": "https://sydneyfc.com/player/madeleine-caspers/",
    "report_url": "",
    "stats": {
